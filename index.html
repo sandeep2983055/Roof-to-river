@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roof to River</title>
+<meta name="claude:search" content="Roof to River is a website about watersheds and the green roofs that protect them. It features Greener Top, a green roof with a hidden water store and a forecast-driven valve, made for Hack4Sustain 2026. Visitors drop rain on a watershed map, test how green roofs change the flood at the river outlet, replay a simulated monsoon storm, compare roof heat with bare concrete, see the 2027 design and size their own roof. Also shows similar projects in India, Amsterdam and Chicago. Illustrated monsoon rooftop in teal, grass green and orange. Also: catchment explainer, blue-green roof, sponge roof, hackathon landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08262e);--ink:light-dark(#0c2f38,#e9f6ee);--mut:light-dark(#48656c,#a5c4c6);--line:light-dark(#cfdcd9,#23505a);--leaf:light-dark(#4b8a14,#b6dc4a);--water:light-dark(#1484b8,#5cc3ee);--heat:light-dark(#d8430f,#ff8354);--field:light-dark(#d9efa0,#173f2c);--deep:#0d4451}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:800;line-height:1.08;text-wrap:balance}h1{font-size:clamp(36px,5.2vw,52px)}h2{font-size:clamp(30px,3.8vw,42px);max-width:20em}h3{font-size:21px;font-weight:800;line-height:1.2}
+p{max-width:64ch}.mut{color:var(--mut)}.sm{font-size:15px}a{color:inherit}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px,calc(50vw - 620px))}.lead{margin-top:14px;font-size:18px}
+.field{background:var(--field)}.dark{background:var(--deep);color:#eef9f3;--ink:#eef9f3;--mut:#b4d3d3;--line:#2f6673;--leaf:#c3e85a;--water:#6fcdf3;--heat:#ff8a5c}
+button,.btn{font:600 17px/1 Mukta,sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:8px;background:#ff6a3d;color:#2a0d02;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+:focus-visible{outline:3px solid #ff6a3d;outline-offset:3px}input[type=range]{width:100%;height:44px;accent-color:#ff6a3d}
+.fig svg{display:block;width:100%;height:100%}.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}.key i{display:inline-block;width:18px;height:5px;border-radius:3px;margin-right:7px;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+.top{background:linear-gradient(#0d4451,#2b7d86 62%,#8cc3b4);color:#fff;overflow:hidden}
+nav{display:flex;align-items:center;gap:6px 24px;padding:14px max(5vw,16px,calc(50vw - 620px));overflow-x:auto;white-space:nowrap}
+nav b{flex:none;font-size:22px;font-weight:800;margin-right:auto;padding-right:12px}nav a{flex:none;text-decoration:none;font-size:16px;line-height:44px}nav a:hover{text-decoration:underline}
+.intro{padding:clamp(22px,4vw,52px) max(5vw,16px,calc(50vw - 620px)) 10px}.intro h1{max-width:15em}.intro p{margin:16px 0 22px;font-size:19px;max-width:56ch}
+.pic{display:block;width:100%;height:clamp(300px,38vw,500px)}
+.rain line{animation:fall 1s linear infinite}@keyframes fall{from{transform:translate(12px,-60px)}to{transform:translate(-12px,60px)}}
+</style>
+<header class="top" id="home">
+<nav aria-label="Main"><b>Roof to River</b><a href="#watershed">Watershed</a><a href="#how">How it works</a><a href="#storm">Storm test</a><a href="#heat">Heat</a><a href="#plan">2027 design</a><a href="#roof">Your roof</a><a href="#others">Similar projects</a></nav>
+<div class="intro"><h1>A healthy river can start on a city roof</h1>
+<p>See how rain crosses a watershed, and how Greener Top, a planted roof with a hidden water store, holds monsoon rain where it lands and keeps the rooms below cool.</p><a class="btn" href="#watershed">Follow a raindrop</a></div>
+<svg class="pic" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Cutaway of a planted roof in the rain: plants, growing medium, water store and concrete slab, with a valve letting water down a pipe">
+<defs><linearGradient id="wg" x2="0" y2="1"><stop stop-color="#7fd6f2"/><stop offset="1" stop-color="#1b86b4"/></linearGradient><linearGradient id="sg" x2="0" y2="1"><stop stop-color="#7a4a2b"/><stop offset="1" stop-color="#4b2a18"/></linearGradient></defs>
+<path d="M0 210h70v-50h60v30h50v-70h80v90h60v-40h90v20h70v-66h50v76h90v-46h70v26h90v-80h64v90h70v-34h80v20h76v-60h60v90h70v250H0Z" fill="#5fa3a0"/>
+<g fill="#4a8c8c"><path d="M0 262h110v-60h90v40h120v-74h84v84h130v-40h100v30h140v-70h90v80h126v-46h90v30h120v220H0Z"/><path d="M226 128h44v34h-44zM812 160h42v32h-42zM232 162h4v10h-4zM260 162h4v10h-4zM818 192h4v10h-4zM844 192h4v10h-4z"/></g>
+<g class="rain" id="rain" stroke="#dff5fb" stroke-width="2" stroke-linecap="round" opacity=".6"></g>
+<path d="M0 262q60-20 120-4t130-8 140 6 130-8 150 8 130-8 140 6 130-8 130 6v60H0Z" fill="#3c7a1e"/>
+<g id="grass"></g>
+<path d="M0 296h1200v54H0Z" fill="url(#sg)"/><g fill="#a8744c"><circle cx="90" cy="318" r="5"/><circle cx="214" cy="334" r="4"/><circle cx="380" cy="312" r="4"/><circle cx="742" cy="336" r="5"/><circle cx="868" cy="316" r="4"/><circle cx="1010" cy="332" r="5"/><circle cx="1130" cy="314" r="4"/></g>
+<path d="M0 350h1200v56H0Z" fill="#0b3844"/><path d="M0 364q50-6 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v42H0Z" fill="url(#wg)"/>
+<g fill="#0b3844" opacity=".35" id="cups"></g>
+<path d="M0 406h1200v54H0Z" fill="#b9bdb6"/><path d="M0 406h1200v7H0Z" fill="#8f958f"/>
+<path d="M786 380h40v80h-40z" fill="#2b4a50"/><path d="M794 392h24v68h-24z" fill="#7fd6f2"/><circle cx="806" cy="380" r="19" fill="#ff6a3d"/><path d="M806 366v28M792 380h28" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<g font-family="Mukta,sans-serif" font-weight="600" font-size="20" fill="#fff"><text x="440" y="330">Growing medium, 100 mm</text><text x="440" y="393" fill="#062a35">Water store, up to 50 mm</text><text x="440" y="441" fill="#23302f">Concrete slab</text><text x="836" y="393" fill="#062a35" font-size="18">Valve</text></g></svg>
+</header>
+
+<style>.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:30px}.facts b{display:block;font-size:clamp(44px,6vw,68px);line-height:1;font-weight:800}@media(max-width:640px){.facts{grid-template-columns:1fr}}</style>
+<section class="band field"><h2>Greener Top: one simulated season on a 500 m² roof in Dhanbad</h2>
+<div class="facts"><div><b>55%</b>of the rain in its four heaviest storms never reached the drains</div><div><b>71%</b>less heat passed through the slab into the rooms below</div><div><b>11,600</b>kWh of air-conditioning electricity saved, about ₹93,000 at ₹8 per unit</div></div>
+<p class="sm" style="margin-top:28px">All Greener Top results come from computer simulation, April to September, with synthetic weather built on Dhanbad's climate. Comparisons are with a bare concrete roof. No physical roof has been measured yet.</p></section>
+
+<style>.ws{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 52px;margin-top:28px;align-items:center}.ws svg{width:100%;height:auto;display:block;cursor:crosshair}.ws dl{margin:0}.ws dt{font-weight:800;font-size:19px;margin-top:14px}.ws dd{margin:0}.say{min-height:3.2em;margin:18px 0 14px;font-weight:600;font-size:18px}
+.mod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px 52px;margin-top:28px}.mod label{display:flex;justify-content:space-between;font-weight:600;margin-top:10px}.mod .now{margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr))}.mod .now b{font-size:clamp(26px,3vw,36px)}@media(max-width:860px){.ws,.mod{grid-template-columns:1fr}}</style>
+<section class="band" id="watershed"><h2>A watershed is all the land that drains to one point</h2><p class="lead">Rain that lands inside the ridge ends up at the same outlet, whether it falls on a forest, a field or a rooftop. Click or tap the map to drop some.</p>
+<div class="ws"><svg id="map" viewBox="60 40 700 640" role="img" aria-label="Map of an example watershed: a ridge encloses forest, fields and a town, and streams join into one river that leaves at the outlet">
+<path id="ridge" d="M640 650C560 665 470 640 400 640 280 640 150 600 100 480 50 360 90 220 190 130 290 50 430 40 540 80 660 120 740 230 730 360 722 470 700 560 640 650Z" fill="#b98f4e" stroke="#6b4a1e" stroke-width="5"/>
+<g id="relief"></g><g id="land"></g><g id="streams" fill="none" stroke="#1484b8" stroke-linecap="round" stroke-linejoin="round"></g><path id="trail" fill="none" stroke="#ff6a3d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle id="drop" r="10" fill="#ff6a3d" stroke="#fff" stroke-width="3" cx="-50"/>
+<circle cx="640" cy="650" r="9" fill="#fff" stroke="#0d4451" stroke-width="4"/>
+<g font-family="Mukta,sans-serif" font-size="22" font-weight="800" fill="#17260b" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round" pointer-events="none"><text x="112" y="196">Ridge</text><text x="655" y="622" text-anchor="start">Outlet</text><text x="196" y="300">Forest</text><text x="222" y="466">Fields</text><text x="548" y="478">Town</text></g></svg>
+<div><dl><dt>Ridge</dt><dd>The high line around the edge. Rain on the far side belongs to a neighbour.</dd><dt>Streams</dt><dd>Small channels join and grow until they form the river.</dd><dt>Outlet</dt><dd>The low point where everything leaves. Floods upstream add up here.</dd></dl><p class="say" id="say" aria-live="polite"></p><button id="rnd">Drop rain at random</button></div></div></section>
+<section class="band field" id="river"><h2>Green enough roofs and the river feels it</h2><p class="lead">Roofs and streets shed rain almost at once. Change the storm and the land in this 20 km² example, then turn the town's roofs green.</p>
+<div class="mod"><div><label for="mR">Storm rain <output id="vR"></output></label><input type="range" id="mR" min="20" max="200" step="5" value="80"><label for="mT">Town <output id="vT"></output></label><input type="range" id="mT" min="0" max="100" step="5" value="50"><label for="mF">Forest, share of the rest <output id="vF"></output></label><input type="range" id="mF" min="0" max="100" step="5" value="40"><label for="mG">Town roofs turned green <output id="vG"></output></label><input type="range" id="mG" min="0" max="100" step="5" value="50"></div>
+<div><div class="now"><div><b id="w1"></b><span>of the storm reaches the river quickly</span></div><div><b id="w2"></b><span>peak flow at the outlet, m³ per second</span></div><div><b id="w3" style="color:var(--leaf)"></b><span>litres held back by green roofs</span></div></div>
+<div class="key"><span><i style="background:var(--heat)"></i>Bare roofs</span><span><i style="background:var(--leaf)"></i>With green roofs</span></div><div class="fig" style="height:270px"><svg id="hy" role="img" aria-label="River flow at the outlet over time, with and without green roofs"></svg></div></div></div>
+<p class="sm" style="margin-top:18px">A teaching estimate, not a forecast. It uses the SCS curve number method (forest 55, farmland 78, streets and yards 88, bare roofs 98), assumes roofs cover 40% of the town and each green roof has an empty 50 mm store, and puts the flood peak 4 hours after the rain starts in every case.</p></section>
+
+<style>.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:34px 0 0;padding:0;list-style:none;gap:28px}.steps li{border-top:8px solid var(--c);padding-top:14px}.steps p{margin-top:8px}@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.steps{grid-template-columns:1fr}}</style>
+<section class="band" id="how"><h2>Four layers do the work, and one valve makes them smart</h2>
+<ol class="steps"><li style="--c:#6aa52a"><h3>Plants</h3><p>They shade the roof and evaporate water, which carries heat away.</p></li>
+<li style="--c:#7a4a2b"><h3>Growing medium</h3><p>A light mix of pumice, coir and compost. It soaks up the first rain and insulates the slab.</p></li>
+<li style="--c:#1b86b4"><h3>Water store</h3><p>Drainage cups under the soil hold up to 25,000 litres. Wicks lift it back to the roots. It's covered, so there's no open water.</p></li>
+<li style="--c:#ff6a3d"><h3>Valve and twin</h3><p>Sensors feed a digital twin. It reads the 48-hour forecast each hour, then holds water for cooling or makes space for rain.</p></li></ol></section>
+
+<style>.now{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 28px;margin:26px 0 8px}.now b{display:block;font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}.now span{font-size:15px;color:var(--mut)}.ctl{display:flex;gap:18px;align-items:center}.ctl button{flex:none;width:96px;justify-content:center}@media(max-width:640px){.now{grid-template-columns:1fr 1fr}}</style>
+<section class="band dark" id="storm"><h2>Replay the season's biggest storm</h2><p class="lead">Rain arrives in two bursts on 8 August. The valve has already emptied the store, so the first burst fills it and the peak flow to the drain falls by 75%. The second lands on a partly full store, and more gets through.</p>
+<div class="now" aria-live="off"><div><b id="n1"></b><span>Rain, mm per hour</span></div><div><b id="n2" style="color:var(--heat)"></b><span>Bare roof to drain, mm per hour</span></div><div><b id="n3" style="color:var(--leaf)"></b><span>Greener Top to drain, mm per hour</span></div><div><b id="n4" style="color:var(--water)"></b><span id="n5"></span></div></div>
+<div class="ctl"><button id="play">Play</button><input type="range" id="hour" min="0" max="71" value="38" aria-label="Hour of the storm"></div>
+<div class="key"><span><i style="background:var(--water)"></i>Rain, and water in store</span><span><i style="background:var(--heat)"></i>Bare roof</span><span><i style="background:var(--leaf)"></i>Greener Top</span></div>
+<div class="fig" style="height:400px;margin-top:10px"><svg id="sc" role="img" aria-label="Hourly rain, flow to drain and water store level across 72 hours"></svg></div></section>
+
+<style>.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 48px;margin-top:28px}.row{display:grid;grid-template-columns:3em minmax(0,1fr);gap:10px;align-items:center;margin-top:12px}.row div{display:grid;gap:3px}.row i{display:flex;align-items:center;height:18px;font-style:normal;font-size:14px;gap:6px;white-space:nowrap}.row i::before{content:"";height:100%;width:calc(var(--w)*.82);background:var(--c);border-radius:0 3px 3px 0}@media(max-width:860px){.two{grid-template-columns:1fr}}</style>
+<section class="band" id="heat"><h2>Wet plants cool the roof. In May, dry ones don't.</h2><p class="lead">From monsoon onset, the planted surface peaks 8.6 °C cooler than concrete on an average day. In May the plants run out of water and that gap shrinks to 0.6 °C. The soil still insulates, so May heat into the rooms falls by 61%.</p>
+<div class="two"><div><h3>Hottest surface temperature each day, °C</h3><div class="key" style="margin-top:6px"><span><i style="background:var(--heat)"></i>Bare concrete</span><span><i style="background:var(--leaf)"></i>Greener Top</span></div><div class="fig" style="height:330px"><svg id="tc" role="img" aria-label="Daily peak surface temperature, April to September"></svg></div><p class="sm mut" id="tr">Point at or tap the chart to read a day.</p></div>
+<div><h3>Heat into the rooms, kWh per m²</h3><div id="hb"></div></div></div></section>
+
+<style>.cmp{margin-top:30px;display:grid;gap:22px}.cmp>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 28px;align-items:center;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-top:18px}.cmp .row{grid-template-columns:1fr;margin:0}.cmp .row i{height:26px;font-size:16px;font-weight:600}@media(max-width:640px){.cmp>div{grid-template-columns:1fr}}</style>
+<section class="band field" id="plan"><h2>The 2027 design fixes the May problem</h2><p class="lead">The twin tested 36 designs over 20 simulated seasons. Its pick swaps grass for hardy sedum and tops up the store with 1,000 litres a day of the building's greywater before the monsoon.</p>
+<div class="key" style="margin-top:20px"><span><i style="background:var(--mut)"></i>2026 design</span><span><i style="background:var(--leaf)"></i>2027 design</span></div><div class="cmp" id="cmp"></div>
+<p class="sm" style="margin-top:24px">Figures are for the median season, so they differ from the single season above. The trade-off is about 4% less electricity saved, because sedum evaporates less water.</p></section>
+
+<style>.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px 56px;margin-top:28px;align-items:end}.calc input{font:800 40px/1 Mukta,sans-serif;width:100%;height:72px;padding:0 16px;border:2px solid var(--ink);border-radius:8px;background:transparent;color:inherit}.calc label{font-weight:600}.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.out b{display:block;font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:800}@media(max-width:760px){.calc{grid-template-columns:1fr}}@media(max-width:480px){.out{grid-template-columns:1fr}}</style>
+<section class="band" id="roof"><h2>What could your roof hold?</h2>
+<div class="calc"><div><label for="area">Flat roof area, m²</label><input id="area" type="number" min="1" max="100000" value="120" inputmode="numeric"></div><div class="out" aria-live="polite"><div><b id="o1"></b>litres stored when full</div><div><b id="o2"></b>kWh of cooling saved each season</div><div><b id="o3"></b>tonnes on the slab, fully wet</div></div></div>
+<p class="sm mut" style="margin-top:22px">A rough scale-up of the simulated 500 m² roof, for an air-conditioned top floor in a similar climate. The wet roof weighs 206 kg per m², so a structural engineer must check your slab first.</p></section>
+
+<style>.pj{margin-top:26px}.pj article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:4px 40px;padding:22px 0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}.pj b{font-size:clamp(38px,5vw,60px);line-height:1;font-weight:800}.pj p{margin:6px 0}@media(max-width:640px){.pj article{grid-template-columns:1fr}}</style>
+<section class="band field" id="others"><h2>Others are already doing this, from hilltops to rooftops</h2><div class="pj"><article><b>650,000 L</b><div><h3>RESILIO, Amsterdam</h3><p>The closest cousin to Greener Top. Fourteen roofs covering over 12,000 m² store rain under plants, and a valve follows the weather forecast.</p><a class="sm" href="https://vu.nl/en/news/2022/blue-green-roofs-to-prevent-flooding-and-provide-cooling">Source: Vrije Universiteit Amsterdam</a></div></article><article><b>75%</b><div><h3>City Hall, Chicago</h3><p>The share of a one-inch rainfall this rooftop garden can hold before any runs off. It was first planted in 2000 to test how green roofs change city heat.</p><a class="sm" href="https://www.chicago.gov/city/en/depts/dgs/supp_info/city_hall_green_roof.html">Source: City of Chicago</a></div></article><article><b>40,000</b><div><h3>Hiware Bazar, Maharashtra</h3><p>Contour trenches dug around the village hills. With percolation tanks and limits on groundwater use, they helped a drought-prone village recover.</p><a class="sm" href="https://www.cbd.int/financial/pes/india-peswaterwork.pdf">Source: Convention on Biological Diversity</a></div></article><article><b>65%</b><div><h3>Sukhomajri, Haryana</h3><p>The storage Chandigarh’s Sukhna Lake lost within 20 years as soil washed off the hills. Villagers and scientists closed the slopes to grazing and cut trenches to hold the soil.</p><a class="sm" href="https://iiswc.icar.gov.in/uploads/documents/doc-4705_a-case-study-of-participatory-watershed-project-sukhomajri-India.pdf">Source: ICAR soil and water institute</a></div></article></div></section>
+
+<style>.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:28px}.next p{margin-top:8px}@media(max-width:760px){.next{grid-template-columns:1fr}}footer{background:#08303a;color:#d5e9e6;padding:28px max(5vw,16px,calc(50vw - 620px));display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}</style>
+<section class="band dark" id="next"><h2>What Greener Top still has to prove</h2><div class="next"><div><h3>Real sensor data</h3><p>Readings from an ESP32 node on a real roof will replace the simulated ones and test the physics.</p></div><div><h3>Real weather</h3><p>Hourly records for Dhanbad from 2015 to 2025 will replace the synthetic seasons.</p></div><div><h3>Faults caught early</h3><p>In simulated tests the twin spotted a blocked outlet in 2 hours, a leak in 41 and a drifting level sensor in 56. Staged faults on a real roof come next.</p></div></div></section>
+<footer><span><b>Roof to River</b>, featuring Greener Top, made for Hack4Sustain 2026 at IIT (ISM) Dhanbad</span><a href="#home">Back to top</a></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),D={"rain":[0,0,0,9.2,20.7,2.3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.7,0,0,0,4.3,38.7,26.9,9.7,1.1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.6,23.4,31.9,16.3,5.9,0.7,0,0,0,0,0,0,0,0,0,0,0],"conc":[0,0,0,8.2,20.6,2.3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,38.7,26.9,9.7,1.1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1.6,23.4,31.9,16.3,5.9,0.7,0,0,0,0,0,0,0,0,0,0,0],"green":[0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1.5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,6.7,9.7,5.3,2.6,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,18.3,16.3,7.7,4.2,2.1,2,2,2,0,0,0,0,0,0,2],"S":[0,0,0,3.3,15.7,19.6,20.6,20,18.8,17.1,15.3,13.4,11.5,9.5,7.5,5.5,3.5,1.5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1.3,29.8,50,50,50,50,49.3,47.9,46,44,42,40,37.9,35.9,33.9,31.9,29.9,27.9,25.9,24.1,36.4,50,50,50,50,50,49,47.6,45.8,46,46,46,46,46,46,44],"pkC":[50.5,50.6,49.2,50.3,52,51.5,51.3,51,51.1,51.9,52.5,44.7,41.8,52.1,44.5,53.9,45.7,45.3,54.4,53.1,53,53.2,53.6,53.3,42.7,44.2,54.7,55.1,53.3,52.2,52.2,51.5,49.8,42.1,52.5,54,53.3,55.1,55.6,56.7,46.4,57.5,57.4,57.2,56.3,57.7,45.8,54.9,54.2,56,54.4,54.5,54.5,54.1,54.3,58.8,57.3,57.1,57.6,58,57.7,58.5,58.6,54.7,53,41.5,40.4,44,42.5,40.2,40.7,41.2,38.1,45.4,40.2,42.8,42.2,50.7,52.4,50.4,51.5,41.2,43.7,41.8,42.7,42,49.2,51.9,39.5,43.3,42.8,40.4,39.7,39.8,41.6,40.3,44.4,42.9,43.6,43.2,41.3,37.9,47.6,40.9,43.2,50.3,40.8,51.9,44.3,43.4,43.9,42.4,43.3,41.9,38.4,42.4,43.5,41.9,38.7,41.1,38.5,39.9,42.3,40.1,42.5,39.1,45.1,41.1,40,41.5,42.1,33.3,35.2,41.7,47.1,43.6,48,49.4,40.5,41.7,42.4,39.7,48.5,48.2,41.1,37.8,38.7,46.8,49.9,49.7,49.7,48.9,50.7,50.1,40.8,39.3,38.4,33.1,44.8,46,39,43.3,47.3,46,46.1,45.5,46,45.7,47.7,48.7,40.7,37.8,46.6,36.5,39.4,36.6,38.2,35.6,35.7,39.5,37,35.5,44.6],"pkG":[37.5,39.3,39.2,41.9,45.2,46.1,47.3,49,49.2,50.9,52,45.6,35.5,42.4,39.7,47.6,42.9,35.6,39.9,40.6,45.4,48.8,51.8,51.2,43.1,45.8,51.4,53.2,51.6,52.1,52.1,51.8,48.7,42.2,49.3,52.2,52.4,54.2,56.1,56.8,47.7,55.7,55.5,55.8,56,58.2,46.7,52.1,52.1,54.3,53.1,54.9,53.3,53.6,53.7,59.6,57.1,56.6,57.8,58.6,57.8,58.7,59.5,53.6,52.9,43.3,33.7,35.4,33.3,32.9,33.4,34.1,33.2,35.6,33.6,33.8,34.2,37.2,38.4,37,37.4,33.7,34.1,33.7,34.3,34.3,37.1,38,32.7,33.6,33.7,32.6,32.6,32.7,33.5,33.1,34.9,34.2,34.6,34.7,33.9,34.5,36.3,34.5,35.3,37.9,34.2,37.9,34.8,34.9,34.4,34.4,34.6,34.4,32.1,33.8,34.5,33.3,32.4,33.7,31.8,32.4,34,33.9,33,32.6,34.6,33.1,33,33.7,34,31.1,29.9,33,36,34,35.9,36.3,32.8,35.2,34.3,32.4,36.7,36.1,32.7,31.4,32.9,35.9,36.8,36.9,37.2,36.6,37.6,38.1,33.4,32.7,31.8,29.9,34.6,34.7,31.1,33.4,35,34.1,34.4,33.9,34.5,34.8,36.5,38.8,35.2,32.4,35.3,30.5,32.3,31.5,32.1,30.5,29.9,31.5,30.9,30.2,35.1],"u":[0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,0,0,0,0,0,1],"heat":[["Apr",20.5,6.2],["May",28.7,11.2],["Jun",15.4,4.8],["Jul",11.4,3.1],["Aug",12.4,2.4],["Sep",10.0,1.3]]},N=n=>Math.round(n).toLocaleString('en-IN');
+let s=5;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+let g='';for(const [n,y,h,c] of [[150,268,40,'#5b9a27'],[170,284,46,'#7fbf35'],[150,300,40,'#b6dc4a']])for(let i=0;i<n;i++){const x=i*1200/n+r()*8,k=h*(.6+r()*.8),l=(r()-.5)*26;g+=`<path d="M${x-3} ${y}Q${x} ${y-k/2} ${x+l} ${y-k}Q${x+4} ${y-k/2} ${x+4} ${y}Z" fill="${c}"/>`}
+for(let i=0;i<26;i++){const x=20+i*46+r()*20,y=244+r()*26;g+=`<circle cx="${x}" cy="${y}" r="${4+r()*3}" fill="${i%3?'#ffd9c9':'#ff8a5c'}"/>`}
+$('grass').innerHTML=g;
+let q='';for(let i=0;i<90;i++){const x=r()*1200,y=r()*250;q+=`<line x1="${x}" y1="${y}" x2="${x-5}" y2="${y+24}" style="animation-delay:-${r().toFixed(2)}s"/>`}$('rain').innerHTML=q;
+let u='';for(let x=20;x<1200;x+=60)if(x<770||x>830)u+=`<path d="M${x} 406l6-30h14l6 30Z"/>`;$('cups').innerHTML=u;
+
+const T=(x,y,t,a='middle',c='var(--mut)')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="13">${t}</text>`;
+const path=(a,X,Y)=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+const hr=i=>(i+14)%24,day=i=>6+Math.floor((i+14)/24);
+function storm(){const v=$('sc'),W=v.clientWidth,h=+$('hour').value;if(!W)return;
+ const X=i=>34+(i+.5)*(W-42)/72,A=y=>200-y/40*176,B=y=>366-y/50*120,w=(W-42)/72;let o='';
+ for(const t of [0,20,40])o+=`<path d="M34 ${A(t)}H${W-8}" stroke="var(--line)"/>`+T(28,A(t)+4,t,'end');for(const t of [0,50])o+=`<path d="M34 ${B(t)}H${W-8}" stroke="var(--line)"/>`+T(28,B(t)+4,t,'end');
+ D.rain.forEach((y,i)=>{if(y)o+=`<rect x="${X(i)-w/2+.5}" y="${A(y)}" width="${w-1}" height="${200-A(y)}" fill="var(--water)" opacity=".45"/>`});
+ o+=`<path d="${path(D.conc,X,A)}" fill="none" stroke="var(--heat)" stroke-width="2"/><path d="${path(D.green,X,A)}" fill="none" stroke="var(--leaf)" stroke-width="3"/><path d="${path(D.S,X,B)}L${X(71)} 366L${X(0)} 366Z" fill="var(--water)" opacity=".7"/>`;
+ o+=T(38,18,'mm per hour','start','var(--ink)')+T(38,238,'Water in store, mm','start','var(--ink)');for(const i of [10,34,58])o+=`<path d="M${X(i)-w/2} 366v8" stroke="var(--mut)"/>`+T(X(i),390,day(i)+' Aug');
+ o+=`<path d="M${X(h)} 8V366" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 4"/>`;v.innerHTML=o;
+ $('n1').textContent=D.rain[h].toFixed(1);$('n2').textContent=D.conc[h].toFixed(1);$('n3').textContent=D.green[h].toFixed(1);$('n4').textContent=N(D.S[h]*500)+' L';$('n5').textContent=`In store, valve ${D.u[h]?'open':'closed'}. ${day(h)} Aug, ${hr(h)}:00`;$('hour').setAttribute('aria-valuetext',`${day(h)} August, ${hr(h)}:00`)}
+let tm=0;const stop=()=>{clearInterval(tm);tm=0;$('play').textContent='Play'};
+$('play').onclick=()=>{if(tm)return stop();const e=$('hour');if(+e.value>70)e.value=0;$('play').textContent='Pause';tm=setInterval(()=>{e.value=+e.value+1;storm();if(+e.value>=71)stop()},220)};
+$('hour').oninput=()=>{stop();storm()};
+
+const M=[['Apr',0],['May',30],['Jun',61],['Jul',91],['Aug',122],['Sep',153]];let pick=null;
+function temps(){const v=$('tc'),W=v.clientWidth;if(!W)return;const X=i=>30+i*(W-38)/182,Y=t=>300-(t-25)/40*285;let o='';
+ for(const t of [30,40,50,60])o+=`<path d="M30 ${Y(t)}H${W-8}" stroke="var(--line)"/>`+T(24,Y(t)+4,t,'end');
+ o+=`<path d="M${X(64)} 12V300" stroke="var(--water)" stroke-width="2" stroke-dasharray="5 4"/>`+T(X(64)+6,22,'Monsoon arrives','start','var(--water)');
+ o+=`<path d="${path(D.pkC,X,Y)}" fill="none" stroke="var(--heat)" stroke-width="2"/><path d="${path(D.pkG,X,Y)}" fill="none" stroke="var(--leaf)" stroke-width="2.5"/>`;
+ for(const [m,d] of M)o+=T(X(d+15),322,m);if(pick!=null)o+=`<path d="M${X(pick)} 12V300" stroke="var(--ink)"/>`;v.innerHTML=o}
+$('tc').onpointermove=$('tc').onpointerdown=e=>{const b=$('tc').getBoundingClientRect();pick=Math.max(0,Math.min(182,Math.round((e.clientX-b.left-30)/(b.width-38)*182)));const m=M.filter(x=>x[1]<=pick).pop();$('tr').textContent=`${pick-m[1]+1} ${m[0]}: concrete ${D.pkC[pick]} °C, Greener Top ${D.pkG[pick]} °C`;temps()};
+
+const bar=(v,w,c)=>`<i style="--w:${w}%;--c:${c}">${v}</i>`;
+$('hb').innerHTML=D.heat.map(([m,a,b])=>`<div class="row"><b>${m}</b><div>${bar(a.toFixed(1),a/28.7*100,'var(--heat)')}${bar(b.toFixed(1),b/28.7*100,'var(--leaf)')}</div></div>`).join('');
+$('cmp').innerHTML=[['Hours of daylight with thirsty plants',669,39,669,' h'],['Cut in May peak surface temperature',2.7,7.2,7.2,' °C'],['Heavy-storm rain kept off the drains',69,69,100,'%'],['Cooling electricity saved',11816,11312,11816,' kWh']].map(([t,a,b,m,k])=>{const f=x=>(x>999?N(x):x)+k;return `<div><h3>${t}</h3><div class="row"><div>${bar(f(a),a/m*100,'var(--mut)')}${bar(f(b),b/m*100,'var(--leaf)')}</div></div></div>`}).join('');
+
+function calc(){const a=Math.min(1e5,Math.max(0,+$('area').value||0));$('o1').textContent=N(a*50);$('o2').textContent=N(a*23.1);$('o3').textContent=(a*.206).toLocaleString('en-IN',{maximumFractionDigits:1})}
+$('area').oninput=calc;calc();
+
+const outl=[640,650];$('relief').innerHTML=[[.86,'#c9a65c'],[.72,'#cdbb63'],[.57,'#b9c766'],[.41,'#a3cb69'],[.25,'#8fcb78']].map(([k,c])=>`<path d="${$('ridge').getAttribute('d')}" transform="translate(${640*(1-k)} ${650*(1-k)}) scale(${k})" fill="${c}"/>`).join('');
+const cat=p=>{const o=[];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],d=p[i+2]||c;for(let k=0;k<12;k++){const t=k/12;o.push([0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t**3)))}}o.push(p[p.length-1]);return o};
+const Z=[{p:[[330,110],[340,190],[372,270],[400,340],[450,420],[520,500],[580,570],outl],w:9,n:'main river'},{p:[[140,350],[220,342],[300,330],[400,340]],w:5,to:0,n:'west fork'},{p:[[170,215],[235,270],[300,330]],w:3,to:1,n:'forest stream'},{p:[[160,520],[260,498],[360,520],[450,508],[520,500]],w:4,to:0,n:'field stream'},{p:[[560,130],[540,220],[520,310],[485,370],[450,420]],w:5,to:0,n:'east fork'},{p:[[680,250],[600,285],[520,310]],w:3,to:4,n:'hill stream'},{p:[[695,420],[645,465],[605,525],[580,570]],w:4,to:0,n:'town stream'}].map(z=>({...z,s:cat(z.p)}));
+const near=(a,x,y)=>{let b=0,m=1e9;a.forEach((q,i)=>{const d=Math.hypot(q[0]-x,q[1]-y);if(d<m){m=d;b=i}});return [b,m]};
+const poly=a=>a.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');
+$('streams').innerHTML=Z.map(z=>`<path d="${poly(z.s)}" stroke-width="${z.w}"/>`).join('');
+const inside=(x,y)=>{const p=$('map').createSVGPoint();p.x=x;p.y=y;return $('ridge').isPointInFill(p)},clear=(x,y,d)=>Z.every(z=>near(z.s,x,y)[1]>d);
+let L='';for(const [x,y,a,c] of [[185,400,-8,'#e3c44f'],[245,395,-8,'#93b83c'],[190,555,10,'#93b83c'],[255,552,10,'#e3c44f'],[322,440,-6,'#d8b045'],[330,570,4,'#93b83c'],[400,575,4,'#e3c44f'],[385,460,-6,'#93b83c']])L+=`<g transform="rotate(${a} ${x} ${y})"><path d="M${x-26} ${y-19}h52v38h-52z" fill="${c}"/><path d="M${x-26} ${y-9}h52M${x-26} ${y}h52M${x-26} ${y+9}h52" stroke="#5d6b1c" opacity=".45" stroke-width="2"/></g>`;
+for(let y=90;y<330;y+=21)for(let i=0;i<30;i++){const x=110+i*21+r()*9,v=y+r()*9;if(inside(x,v)&&inside(x-14,v-14)&&inside(x+14,v)&&clear(x,v,15))L+=`<ellipse cx="${x+3}" cy="${v+5}" rx="9" ry="6" fill="#2c4a1a" opacity=".45"/><circle cx="${x}" cy="${v}" r="9" fill="${r()<.5?'#3f7a24':'#5b9a2f'}"/><circle cx="${x-3}" cy="${v-3}" r="4" fill="#83bb45"/>`}
+for(let y=400;y<610;y+=25)for(let x=490;x<710;x+=27)if(inside(x+22,y+20)&&inside(x+24,y)&&clear(x+9,y+8,24)&&x-y*.25>375){const g=r()<.4;L+=`<path d="M${x+4} ${y+4}h19v17h-19z" fill="#273b2c" opacity=".45"/><path d="M${x} ${y}h19v17h-19z" fill="${g?'#6fb52c':'#e6e4da'}"/><path d="M${x} ${y}h19v4h-19z" fill="${g?'#a6dc55':'#fff'}"/>`}
+$('land').innerHTML=L;
+let an=0;function rain(x,y){cancelAnimationFrame(an);const D=$('drop');D.setAttribute('cx',x);D.setAttribute('cy',y);$('trail').setAttribute('d','');
+ if(!inside(x,y)){$('say').textContent='That drop fell beyond the ridge, so it drains to a neighbouring watershed.';return}
+ let bi=0,bk=0,bm=1e9;Z.forEach((z,i)=>{const [k,m]=near(z.s,x,y);if(m<bm){bm=m;bi=i;bk=k}});const first=Z[bi].n;let pts=[[x,y]],i=bi,k=bk;
+ while(i!=null){pts=pts.concat(Z[i].s.slice(k));const e=pts[pts.length-1],t=Z[i].to;if(t==null)break;k=near(Z[t].s,...e)[0];i=t}
+ const t=$('trail');t.setAttribute('d',poly(pts));const len=t.getTotalLength(),msg=`That drop reached the ${first} and left at the outlet after about ${(len/128).toFixed(1)} km.`;
+ const fin=()=>{t.style.strokeDasharray='none';D.setAttribute('cx',640);D.setAttribute('cy',650);$('say').textContent=msg};if(matchMedia('(prefers-reduced-motion:reduce)').matches)return fin();
+ $('say').textContent='Running downhill…';let t0=0;const go=n=>{t0=t0||n;const f=Math.min(1,(n-t0)/(600+len*3)),q=t.getPointAtLength(f*len);t.style.strokeDasharray=`${f*len} ${len}`;D.setAttribute('cx',q.x);D.setAttribute('cy',q.y);f<1?an=requestAnimationFrame(go):fin()};an=requestAnimationFrame(go)}
+$('map').onclick=e=>{const m=$('map').getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);rain(p.x,p.y)};
+$('rnd').onclick=()=>{let x,y;do{x=80+Math.random()*640;y=60+Math.random()*580}while(!inside(x,y));rain(x,y)};rain(215,245);
+
+function river(){const P=+$('mR').value,t=$('mT').value/100,f=(1-t)*$('mF').value/100,a=1-t-f,gr=.4*t*$('mG').value/100;
+ const Q=c=>{const S=25400/c-254;return P>.2*S?(P-.2*S)**2/(P+.8*S):0};
+ const base=f*Q(55)+a*Q(78)+t*(.6*Q(88)+.4*Q(98)),sv=gr*Math.min(50,Q(98)),now=base-sv,pk=q=>.208*20*q/4;
+ $('vR').textContent=P+' mm';$('vT').textContent=Math.round(t*100)+'%';$('vF').textContent=$('mF').value+'%';$('vG').textContent=$('mG').value+'%';
+ $('w1').textContent=Math.round(now/P*100)+'%';$('w2').textContent=pk(now).toFixed(1);const l=sv*20e6;$('w3').textContent=l>=1e7?(l/1e7).toFixed(1)+' crore':l>=1e5?(l/1e5).toFixed(1)+' lakh':N(l);
+ const v=$('hy'),W=v.clientWidth;if(!W)return;const st=[5,10,20,50,100,200].find(z=>z*4>=pk(base)*1.05)||400,mx=Math.max(st,Math.ceil(pk(base)*1.05/st)*st),X=h=>38+h/12*(W-46),Y=q=>232-q/mx*212;let o='';
+ for(let q=0;q<=mx;q+=st)o+=`<path d="M38 ${Y(q)}H${W-8}" stroke="var(--ink)" opacity=".2"/>`+T(32,Y(q)+4,q,'end');for(const h of [0,4,8,12])o+=T(Math.min(X(h),W-18),252,h+' h');
+ const tri=q=>`M${X(0)} ${Y(0)}L${X(4)} ${Y(pk(q))}L${X(10.68)} ${Y(0)}`;o+=`<path d="${tri(now)}Z" fill="var(--leaf)" opacity=".3"/><path d="${tri(base)}" fill="none" stroke="var(--heat)" stroke-width="3"/><path d="${tri(now)}" fill="none" stroke="var(--leaf)" stroke-width="3"/>`+T(46,15,'River flow at the outlet, m³ per second','start','var(--ink)');v.innerHTML=o}
+const MI=['mR','mT','mF','mG'];MI.forEach(i=>$(i).oninput=river);river();
+const ro=new ResizeObserver(()=>{storm();temps();river()});ro.observe($('hy'));ro.observe($('sc'));ro.observe($('tc'));
+const h=window.claude?.hot;h?.snapshot(()=>({a:$('area').value,h:$('hour').value,m:MI.map(i=>$(i).value)}));h?.ready?.(d=>{if(d?.a!=null){$('area').value=d.a;$('hour').value=d.h;d.m?.forEach((v,i)=>$(MI[i]).value=v);calc();storm();river()}});
+}
+</script></body></html>
